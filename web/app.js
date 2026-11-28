@@ -1952,7 +1952,7 @@ const PDFViewerApplication = {
           // blank on load, always trigger rendering here.
           pdfViewer.update();
 
-          if (this._muonMetadata.annotation === undefined) return;
+          if (this.muonMetadata.annotation === undefined) return;
 
           const x = this.muonMetadata.annotation.rect[0]
           const y = this.muonMetadata.annotation.rect[3]

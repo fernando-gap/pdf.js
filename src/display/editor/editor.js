@@ -1281,6 +1281,22 @@ class AnnotationEditor {
     }
   }
 
+  setCommentDataMuon({ contents  }) {
+    this.#comment ||= new Comment(this);
+    console.log(this.#comment)
+    this.#comment.setInitialText(contents, null);
+
+    if (!this.annotationElementId) {
+      return;
+    }
+    const storedData = this._uiManager.getAndRemoveDataFromAnnotationStorage(
+      this.annotationElementId
+    );
+    if (storedData) {
+      this.updateFromAnnotationLayer(storedData);
+    }
+  }
+
   setCommentData({ comment, popupRef, richText }) {
     if (!popupRef) {
       return;

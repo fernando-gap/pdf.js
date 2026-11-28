@@ -209,6 +209,10 @@ class AnnotationEditorLayer {
     this.div.hidden = false;
   }
 
+  updateModeMuon() {
+    this.div.hidden = false;
+  }
+
   hasTextLayer(textLayer) {
     return textLayer === this.#textLayer?.div;
   }

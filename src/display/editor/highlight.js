@@ -476,20 +476,10 @@ class HighlightEditor extends DrawingEditor {
     uiManager
   ) {
 
-    console.log('data',data)
     const { quadPoints } = data;
-    console.log('quadPoints',quadPoints)
     if (quadPoints) {
       const boxes = [];
       for (let i = 0, ii = quadPoints.length; i < ii; i += 8) {
-        console.log(
-          {
-          x: (quadPoints[i] - pageX) / pageWidth,
-          y: 1 - (quadPoints[i + 1] - pageY) / pageHeight,
-          width: (quadPoints[i + 2] - quadPoints[i]) / pageWidth,
-          height: (quadPoints[i + 1] - quadPoints[i + 5]) / pageHeight,
-        })
-
         boxes.push(
           {
           x: (quadPoints[i] - pageX) / pageWidth,
@@ -500,7 +490,6 @@ class HighlightEditor extends DrawingEditor {
         );
       }
 
-      console.log(boxes)
       return HighlightOutline.build(boxes, uiManager.direction === "ltr");
     }
 
@@ -605,8 +594,15 @@ class HighlightEditor extends DrawingEditor {
 
     const editor = await super.deserialize(data, parent, uiManager);
     editor._initialData = initialData;
+
+
     if (data.comment) {
       editor.setCommentData(data);
+    }
+
+    if (data.popup) {
+      console.log('comment', data)
+      editor.setCommentDataMuon(data.popup)
     }
 
     return editor;

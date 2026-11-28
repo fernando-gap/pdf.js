@@ -190,6 +190,7 @@ class FetchAnnotations {
         const editor = await HighlightEditor.deserialize(JSON.parse(annotation.annotation), layer, uiManager)
         editor.muonId = annotation.id
         layer.add(editor)
+        layer.updateModeMuon()
       }
     })
 
