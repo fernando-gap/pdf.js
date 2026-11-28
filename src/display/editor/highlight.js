@@ -88,12 +88,7 @@ class HighlightEditor extends DrawingEditor {
     return shadow(
       this,
       "_keyboardManager",
-      new KeyboardManager([
-        [["ArrowLeft"], proto._moveCaret, { args: [0] }],
-        [["ArrowRight"], proto._moveCaret, { args: [1] }],
-        [["ArrowUp"], proto._moveCaret, { args: [2] }],
-        [["ArrowDown"], proto._moveCaret, { args: [3] }],
-      ])
+      new KeyboardManager([])
     );
   }
 
