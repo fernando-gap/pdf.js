@@ -1952,6 +1952,22 @@ const PDFViewerApplication = {
           // blank on load, always trigger rendering here.
           pdfViewer.update();
 
+          let wasSelected = false;
+
+          this.eventBus.on("editingstateschanged", (opts) => {
+            if (pdfViewer.annotationEditorMode === 9) {
+              if (opts.details.hasSelectedEditor === true && !wasSelected) {
+                wasSelected = true;
+              } else if (opts.details.hasSelectedEditor === false && wasSelected) {
+                wasSelected = false;
+                pdfViewer.annotationEditorMode = { mode: 0 }
+              }
+            }
+
+          });
+
+
+
           if (this.muonMetadata.annotation === undefined) return;
 
           const x = this.muonMetadata.annotation.rect[0]
@@ -3637,6 +3653,9 @@ function onKeyDown(evt) {
         }
       /* falls through */
       case 75: // 'k'
+        pdfViewer.container.scrollBy({ top: -20 })
+        handled = true;
+        break
       case 80: // 'p'
         turnPage = -1;
         break;
@@ -3684,6 +3703,10 @@ function onKeyDown(evt) {
         }
       /* falls through */
       case 74: // 'j'
+        pdfViewer.container.scrollBy({ top: 20 })
+        handled = true;
+        break;
+
       case 78: // 'n'
         turnPage = 1;
         break;
