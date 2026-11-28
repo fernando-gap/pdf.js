@@ -1966,15 +1966,13 @@ const PDFViewerApplication = {
 
           });
 
-
-
           if (this.muonMetadata.annotation === undefined) return;
 
           const x = this.muonMetadata.annotation.rect[0]
           const y = this.muonMetadata.annotation.rect[3]
 
           pdfViewer.scrollPageIntoView({
-            pageNumber: this.muonMetadata.annotation.pageIndex,
+            pageNumber: this.muonMetadata.annotation.pageIndex + 1,
             destArray: [null, { name: "XYZ" }, x, y, null],
           });
         });
@@ -3778,6 +3776,11 @@ function onKeyDown(evt) {
         this.moveCaret(/* isUp = */ false, /* select = */ true);
         handled = true;
         break;
+      case 73: // Shift + I
+        toggleColorInversion(pdfViewer)
+        handled = true;
+        break
+
       case 82: // 'r'
         this.rotatePages(-90);
         break;
@@ -3808,4 +3811,43 @@ function onKeyDown(evt) {
   }
 }
 
+let colorInverted = false;
+
+function toggleColorInversion(pdfViewer) {
+  const colors = {
+    foreground: AppOptions.get("pageColorsForeground"),
+    background: AppOptions.get("pageColorsBackground"),
+  };
+
+  if (colorInverted) {
+    pdfViewer.pageColors = null;
+    pdfViewer.viewer.style.removeProperty("--page-bg-color");
+  } else {
+    pdfViewer.viewer.pageColors = colors;
+    pdfViewer.viewer.style.setProperty("--page-bg-color", colors.background);
+  }
+
+  for (let i = 0; i < pdfViewer.pagesCount; i++) {
+    const page = pdfViewer.getPageView(i);
+
+    if (colorInverted) page.pageColors = colors;
+    else page.pageColors = null;
+
+    page.reset({
+      keepAnnotationLayer: true,
+      keepAnnotationEditorLayer: true,
+      keepTextLayer: true,
+      keepXfaLayer: true,
+    });
+
+    pdfViewer.update();
+    colorInverted = !colorInverted;
+  }
+}
+
+
+
 export { PDFViewerApplication };
+
+
+
