@@ -1796,6 +1796,7 @@ const PDFViewerApplication = {
       this.loadingBar?.hide();
 
       firstPagePromise.then(() => {
+
         this.eventBus.dispatch("documentloaded", { source: this });
       });
     });
@@ -1950,6 +1951,16 @@ const PDFViewerApplication = {
           // To prevent any future issues, e.g. the document being completely
           // blank on load, always trigger rendering here.
           pdfViewer.update();
+
+          if (this._muonMetadata.annotation === undefined) return;
+
+          const x = this.muonMetadata.annotation.rect[0]
+          const y = this.muonMetadata.annotation.rect[3]
+
+          pdfViewer.scrollPageIntoView({
+            pageNumber: this.muonMetadata.annotation.pageIndex,
+            destArray: [null, { name: "XYZ" }, x, y, null],
+          });
         });
     });
 
