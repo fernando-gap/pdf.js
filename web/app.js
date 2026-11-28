@@ -3622,11 +3622,9 @@ function onKeyDown(evt) {
       turnOnlyIfPageFit = false;
     switch (evt.keyCode) {
       case 38: // up arrow
-        if (this.supportsCaretBrowsingMode) {
-          this.moveCaret(/* isUp = */ true, /* select = */ false);
-          handled = true;
-          break;
-        }
+        pdfViewer.container.scrollBy({ top: -20 })
+        handled = true;
+        break
       /* falls through */
       case 33: // pg up
         // vertical scrolling using arrow/pg keys
@@ -3649,6 +3647,9 @@ function onKeyDown(evt) {
         if (pdfViewer.isHorizontalScrollbarEnabled) {
           turnOnlyIfPageFit = true;
         }
+        turnPage = -1;
+        handled = true;
+        break;
       /* falls through */
       case 75: // 'k'
         pdfViewer.container.scrollBy({ top: -20 })
@@ -3672,11 +3673,9 @@ function onKeyDown(evt) {
         }
         break;
       case 40: // down arrow
-        if (this.supportsCaretBrowsingMode) {
-          this.moveCaret(/* isUp = */ false, /* select = */ false);
-          handled = true;
-          break;
-        }
+        pdfViewer.container.scrollBy({ top: 20 })
+        handled = true;
+        break;
       /* falls through */
       case 34: // pg down
         // vertical scrolling using arrow/pg keys
@@ -3699,6 +3698,9 @@ function onKeyDown(evt) {
         if (pdfViewer.isHorizontalScrollbarEnabled) {
           turnOnlyIfPageFit = true;
         }
+        turnPage = 1;
+        handled = true;
+        break;
       /* falls through */
       case 74: // 'j'
         pdfViewer.container.scrollBy({ top: 20 })
