@@ -1255,7 +1255,9 @@ class AnnotationEditorUIManager {
   }
 
   removeComment(editor) {
+    // TODO: remove comment annotation comment only
     this.#commentManager?.removeComments([editor.uid]);
+    window.electron.removeComment(editor.muonId)
   }
 
   /**
@@ -2683,6 +2685,8 @@ class AnnotationEditorUIManager {
       );
       for (const editor of editors) {
         editor.remove();
+
+        window.electron.deleteAnnotation(editor.muonId)
       }
     };
     const undo = () => {
