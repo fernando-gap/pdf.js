@@ -3843,8 +3843,8 @@ function toggleColorInversion(pdfViewer) {
     });
 
     pdfViewer.update();
-    colorInverted = !colorInverted;
   }
+  colorInverted = !colorInverted;
 }
 
 

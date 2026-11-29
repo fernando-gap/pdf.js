@@ -1255,7 +1255,6 @@ class AnnotationEditorUIManager {
   }
 
   removeComment(editor) {
-    // TODO: remove comment annotation comment only
     this.#commentManager?.removeComments([editor.uid]);
     window.electron.removeComment(editor.muonId)
   }
