@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+// Modified by the Muon project.
 
 import { BaseException, DrawOPS, Util, warn } from "../shared/util.js";
 import { MathClamp } from "../shared/math_clamp.js";

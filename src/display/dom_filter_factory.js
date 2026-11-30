@@ -12,6 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+// Modified by the Muon project.
 
 import { computeLuminance, getRGB, getRGBA } from "./display_utils.js";
 import {
