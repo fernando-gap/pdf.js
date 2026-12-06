@@ -19,6 +19,7 @@ import { LinkTarget } from "./pdf_link_service.js";
 import { PDFViewerApplication } from "./app.js";
 import { RenderingStates } from "./renderable_view.js";
 import { configureAppOptions } from './muon/options.js';
+import { installSelectionCopyMenu } from './muon/selection-copy-menu.js';
 
 const AppConstants =
   typeof PDFJSDev === "undefined" || PDFJSDev.test("GENERIC")
@@ -377,6 +378,7 @@ function webViewerLoad() {
   window.electron.onMetadata((metadata) => {
     const config = getViewerConfiguration();
     configureAppOptions(metadata);
+    installSelectionCopyMenu();
     PDFViewerApplication.muonMetadata = metadata
     PDFViewerApplication.run(config);
   })

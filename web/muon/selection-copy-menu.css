@@ -1,0 +1,52 @@
+/* Scoped counterpart of the home search table context menu. */
+#muon-selection-copy-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  color: #e4e4e7;
+  background: #2a2a2e;
+  border: 1px solid #4a4a4f;
+  border-radius: 6px;
+  outline: none;
+  padding: 8px;
+  width: 186px;
+  max-width: calc(100vw - 18px);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
+  font: 13.3333px Arial, sans-serif;
+}
+
+#muon-selection-copy-menu:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+
+#muon-selection-copy-menu button {
+  appearance: none;
+  border: none;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#muon-selection-copy-menu button:hover {
+  background: rgb(74 74 79 / 50%);
+}
+
+#muon-selection-copy-menu button:focus-visible {
+  outline: 1px solid #e4e4e7;
+  outline-offset: -1px;
+}
+
+#muon-selection-copy-menu svg {
+  flex-shrink: 0;
+}
