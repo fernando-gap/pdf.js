@@ -64,6 +64,7 @@ import {
   version,
 } from "pdfjs-lib";
 import { AppOptions, OptionKind } from "./app_options.js";
+import { getDocumentDarkPalette } from "./muon/options.js";
 import { EventBus, FirefoxEventBus } from "./event_utils.js";
 import { ExternalServices, initCom, MLManager } from "web-external_services";
 import {
@@ -785,6 +786,7 @@ const PDFViewerApplication = {
       minDurationToUpdateCanvas: AppOptions.get("minDurationToUpdateCanvas"),
     }));
 
+    pdfViewer.documentDarkPalette = getDocumentDarkPalette();
     renderingQueue.setViewer(pdfViewer);
     linkService.setViewer(pdfViewer);
     pdfScriptingManager.setViewer(pdfViewer);
@@ -3779,7 +3781,7 @@ function onKeyDown(evt) {
         handled = true;
         break;
       case 73: // Shift + I
-        toggleColorInversion(pdfViewer)
+        toggleColorInversion(pdfViewer, this.pdfThumbnailViewer);
         handled = true;
         break
 
@@ -3813,38 +3815,44 @@ function onKeyDown(evt) {
   }
 }
 
-let colorInverted = false;
-
-function toggleColorInversion(pdfViewer) {
-  const colors = {
-    foreground: AppOptions.get("pageColorsForeground"),
-    background: AppOptions.get("pageColorsBackground"),
-  };
-
-  if (colorInverted) {
-    pdfViewer.pageColors = null;
-    pdfViewer.viewer.style.removeProperty("--page-bg-color");
-  } else {
-    pdfViewer.viewer.pageColors = colors;
+function toggleColorInversion(pdfViewer, thumbnailViewer) {
+  const forcedColors = window.matchMedia("(forced-colors: active)").matches;
+  const current = pdfViewer.pageColors;
+  const systemColors = current?.background === "Canvas" &&
+    current?.foreground === "CanvasText";
+  const darkActive = !!current && !(forcedColors && systemColors);
+  let colors = pdfViewer.documentDarkPalette;
+  if (darkActive) {
+    colors = forcedColors ? { background: "Canvas", foreground: "CanvasText" } : null;
+  }
+  pdfViewer.pageColors = colors;
+  if (thumbnailViewer) {
+    thumbnailViewer.pageColors = colors;
+  }
+  if (colors?.background) {
     pdfViewer.viewer.style.setProperty("--page-bg-color", colors.background);
+  } else {
+    pdfViewer.viewer.style.removeProperty("--page-bg-color");
   }
 
+  // PDFViewer.pageColors is a constructor default, not a propagating setter.
+  // Update even unrendered page views before scheduling the next render.
   for (let i = 0; i < pdfViewer.pagesCount; i++) {
     const page = pdfViewer.getPageView(i);
-
-    if (colorInverted) page.pageColors = colors;
-    else page.pageColors = null;
-
+    page.pageColors = colors;
+    const thumbnail = thumbnailViewer?.getThumbnail(i);
+    if (thumbnail) {
+      thumbnail.pageColors = colors;
+      thumbnail.reset();
+    }
     page.reset({
       keepAnnotationLayer: true,
       keepAnnotationEditorLayer: true,
       keepTextLayer: true,
       keepXfaLayer: true,
     });
-
-    pdfViewer.update();
   }
-  colorInverted = !colorInverted;
+  pdfViewer.update();
 }
 
 

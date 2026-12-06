@@ -1,15 +1,25 @@
 
+let documentDarkPalette;
+
+// Each PDF.js window is configured once, from its opening settings snapshot.
+export function getDocumentDarkPalette() {
+  return documentDarkPalette;
+}
+
 export function configureAppOptions(metadata) {
 
   window.PDFViewerApplicationOptions.set("defaultUrl", `${metadata.settings.providers.url}?data=${metadata.data}`)
 
-  window.PDFViewerApplicationOptions.set("forcePageColors", metadata.settings.theme.page.forceColors)
-  window.PDFViewerApplicationOptions.set("pageColorsForeground", metadata.settings.theme.page.foreground)
-  window.PDFViewerApplicationOptions.set("pageColorsBackground", metadata.settings.theme.page.background)
+  const page = metadata.settings.theme.page;
+  documentDarkPalette = Object.freeze({
+    background: page.darkBackground,
+    foreground: page.darkForeground,
+  });
+  window.PDFViewerApplicationOptions.set("forcePageColors", page.darkMode === true);
+  window.PDFViewerApplicationOptions.set("pageColorsForeground", page.darkMode === true ? page.darkForeground : "CanvasText");
+  window.PDFViewerApplicationOptions.set("pageColorsBackground", page.darkMode === true ? page.darkBackground : "Canvas");
 
   let highlightConfig = []
-
-  console.log(metadata)
 
   for (const [key, value] of Object.entries(metadata.settings.theme.highlight)) {
     highlightConfig.push(`${key}=${value}`)
